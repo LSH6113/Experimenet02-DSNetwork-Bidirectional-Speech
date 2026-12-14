@@ -6,6 +6,8 @@ from src.models import IDLE, RESERVED, SLOTS, LINKS
 
 
 def _business_slot(value):
+    if isinstance(value, (bool, np.bool_)):
+        raise ValueError('时隙必须为整数')
     if not isinstance(value, numbers.Integral):
         raise ValueError('时隙必须为整数')
     value = int(value)
@@ -15,6 +17,8 @@ def _business_slot(value):
 
 
 def _link(value):
+    if isinstance(value, (bool, np.bool_)):
+        raise ValueError('链路号必须为0或1')
     if not isinstance(value, numbers.Integral) or int(value) not in range(LINKS):
         raise ValueError('链路号必须为0或1')
     return int(value)

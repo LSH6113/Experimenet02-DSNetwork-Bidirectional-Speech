@@ -6,6 +6,8 @@ from src.models import IDLE, RESERVED, SLOTS
 
 
 def _business_slot(value):
+    if isinstance(value, (bool, np.bool_)):
+        raise ValueError('时隙必须为整数')
     if not isinstance(value, numbers.Integral):
         raise ValueError('时隙必须为整数')
     value = int(value)

@@ -6,7 +6,7 @@ LINKS=2
 RESERVED={0,16}
 IDLE=0xD5
 
-@dataclass
+@dataclass(frozen=True)
 class Endpoint:
     link_id: int
     timeslot: int
@@ -18,6 +18,12 @@ class Tables:
     pairs: dict = field(default_factory=dict)
 
 def validate_endpoint(endpoint):
+    if not isinstance(endpoint, Endpoint):
+        raise ValueError('端口必须使用Endpoint对象')
+    if isinstance(endpoint.link_id, (bool, int)) and isinstance(endpoint.link_id, bool):
+        raise ValueError('端口必须使用链路0/1与TS1至TS31中的业务时隙，不能使用TS16')
+    if isinstance(endpoint.timeslot, bool):
+        raise ValueError('端口必须使用链路0/1与TS1至TS31中的业务时隙，不能使用TS16')
     if endpoint.link_id not in range(LINKS) or endpoint.timeslot not in range(SLOTS) or endpoint.timeslot in RESERVED:
         raise ValueError('端口必须使用链路0/1与TS1至TS31中的业务时隙，不能使用TS16')
 
